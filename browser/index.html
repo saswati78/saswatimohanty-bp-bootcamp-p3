@@ -1,0 +1,68 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treasure Hunt with Contextual Hints</title>
+  <link rel="stylesheet" href="/browser/styles.css">
+</head>
+
+<body>
+  <main>
+    <h1>Treasure Hunt</h1>
+
+    <p>
+      P = player, T = treasure t1, # = wall, E = exit.
+      Collect t1, then reach the exit.
+    </p>
+
+    <!-- Game board -->
+    <table id="board" aria-label="Game board"></table>
+
+    <!-- Current game status -->
+    <p id="status" role="status"></p>
+
+    <!-- Movement controls -->
+    <div class="moves">
+      <button data-move="north">North</button>
+      <button data-move="east">East</button>
+      <button data-move="south">South</button>
+      <button data-move="west">West</button>
+      <button id="reset">Reset</button>
+    </div>
+
+    <!-- Movement result -->
+    <p id="message" aria-live="polite"></p>
+
+    <!-- LAB-CONTROLS -->
+
+    <!-- Contextual hint feature -->
+    <section id="hint-section">
+      <h2>Contextual Hints</h2>
+
+      <button id="hint">Get Hint</button>
+
+      <p id="advice" aria-live="polite"></p>
+    </section>
+
+    <!-- Move analysis feature -->
+    <section id="analysis-section">
+      <h2>Move Analysis</h2>
+
+      <pre id="move-analysis" aria-live="polite">
+Move analysis will appear here.
+      </pre>
+    </section>
+
+    <!-- Complete game state -->
+    <details>
+      <summary>Complete state</summary>
+      <pre id="state"></pre>
+    </details>
+
+  </main>
+
+  <script type="module" src="/browser/app.mjs"></script>
+</body>
+</html>
